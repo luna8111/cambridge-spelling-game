@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="拼写闯关" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232563eb'/%3E%3Ctext x='50' y='67' font-size='56' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563eb'/%3E%3Ctext x='90' y='122' font-size='100' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
+  <title>剑桥英语1 · 单词拼写闯关</title>
+  <style>
+    :root {
+      --background: #f5f7fb;
+      --card: #ffffff;
+      --card-border: #e5e9f2;
+      --border: #d7deea;
+      --foreground: #141b2d;
+      --muted-foreground: #5c667a;
+      --placeholder: #8a94a6;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e8eef8;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --card: #161b22;
+        --card-border: #262c36;
+        --border: #303846;
+        --foreground: #f0f4f8;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #212936;
+        --secondary-foreground: #e2e8f0;
+        --success: #22c55e;
+        --warning: #eab308;
+        --error: #ef4444;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: contain;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: not-allowed;
+    }
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    /* Layout & Display */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-\[1\.5\] { flex: 1.5 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .h-3 { height: 0.75rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; min-height: 100dvh; }
+    .min-h-\[16px\] { min-height: 16px; }
+    .min-h-\[42px\] { min-height: 42px; }
+    .min-h-\[64px\] { min-height: 64px; }
+    .min-w-0 { min-width: 0; }
+    .max-w-lg { max-width: 32rem; }
+    .max-h-60 { max-height: 15rem; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pl-0\.5 { padding-left: 0.125rem; }
+
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+
+    /* Borders & Radius */
+    .rounded { border-radius: 0.25rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+
+    /* Colors */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .uppercase { text-transform: uppercase; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-90 { opacity: 0.9; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .transition-all { transition: all 0.2s ease; }
+    .duration-300 { transition-duration: 0.3s; }
+
+    /* States */
+    .hover\:bg-\[var\(--card\)\]:hover { background-color: var(--card); }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--error\)\]:hover { color: var(--error); }
+    .disabled\:opacity-50:disabled { opacity: 0.5; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--primary); }
+    .focus\:ring-\[var\(--primary\)\]:focus { box-shadow: 0 0 0 2px var(--primary); }
+    .placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Responsive sm (>= 640px) */
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:p-2\.5 { padding: 0.625rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-7xl { font-size: 4.5rem; line-height: 1; }
+    }
+
+    /* Safe-area padding for notched iPhones when added to home screen */
+    #app {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    /* Tactile component styles */
+    .tactile-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .key-btn {
+      min-height: 46px;
+      border-bottom-width: 3px;
+      transition: transform 0.06s ease, border-bottom-width 0.06s ease, background-color 0.12s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .key-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .slot-box {
+      width: 44px;
+      height: 54px;
+      font-size: 1.6rem;
+      line-height: 1;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    @media (max-width: 420px) {
+      .slot-box {
+        width: 34px;
+        height: 44px;
+        font-size: 1.25rem;
+      }
+      .key-btn {
+        min-height: 42px;
+      }
+    }
+
+    .slot-active {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.82); }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .anim-pop {
+      animation: popIn 0.24s ease-out;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .anim-shake {
+      animation: shakeX 0.36s ease-in-out;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.3); }
+    }
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 60;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+
+    .tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .tint-success {
+      background-color: color-mix(in srgb, var(--success) 18%, transparent);
+    }
+    .tint-warning {
+      background-color: color-mix(in srgb, var(--warning) 20%, transparent);
+    }
+    .tint-error {
+      background-color: color-mix(in srgb, var(--error) 18%, transparent);
+    }
+    .border-primary-soft {
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    }
+    .border-b-key {
+      border-bottom-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-lg mx-auto px-3 sm:px-4 py-3 sm:py-5 flex flex-col gap-3 min-w-0">
+
+    <!-- 顶部栏 -->
+    <header class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-home" class="tactile-btn flex items-center gap-2 text-left rounded-xl px-2 py-1 hover:bg-[var(--card)]" title="返回首页">
+          <span class="text-2xl leading-none" aria-hidden="true">🎯</span>
+          <div class="min-w-0">
+            <div class="font-bold text-sm sm:text-base leading-tight truncate">剑桥英语1 · 拼写闯关</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-tight">Pre A1 Starters 练习版</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-xs font-bold tabular-nums" title="累计获得星星">
+          <span aria-hidden="true">⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <button id="btn-sound-toggle" class="tactile-btn w-9 h-9 rounded-full bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-center text-base" title="开关音效" aria-label="开关音效">
+          🔊
+        </button>
+        <button id="btn-parent" class="tactile-btn px-2.5 h-9 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-xs font-semibold hover:bg-[var(--secondary)]" title="家长词库管理">
+          词库
+        </button>
+      </div>
+    </header>
+
+    <!-- 视图 1：首页 / 选择关卡 -->
+    <main id="view-home" class="flex flex-col gap-4 fade-in">
+      <!-- 简短欢迎与模式设置 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h1 class="text-lg font-bold leading-snug">今天挑战哪一组单词？</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">看图片、听发音，亲手输入每个字母拼出单词</p>
+          </div>
+          <span id="badge-mistake-count" class="hidden shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold tint-warning text-[var(--foreground)] border border-[var(--warning)]">
+            错题 0
+          </span>
+        </div>
+
+        <!-- 难度与题量 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">挑战难度</div>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="挑战难度">
+              <button data-diff="easy" class="diff-btn tactile-btn py-2 px-1 rounded-xl text-xs font-semibold border">
+                简单<br/><span class="font-normal opacity-80">首字母提示</span>
+              </button>
+              <button data-diff="normal" class="diff-btn tactile-btn py-2 px-1 rounded-xl text-xs font-semibold border">
+                普通<br/><span class="font-normal opacity-80">自由拼写</span>
+              </button>
+              <button data-diff="dictation" class="diff-btn tactile-btn py-2 px-1 rounded-xl text-xs font-semibold border">
+                听写<br/><span class="font-normal opacity-80">只听发音</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">每关题数</div>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="每关题数">
+              <button data-count="5" class="count-btn tactile-btn py-2 rounded-xl text-xs font-semibold border">5 题</button>
+              <button data-count="8" class="count-btn tactile-btn py-2 rounded-xl text-xs font-semibold border">8 题</button>
+              <button data-count="10" class="count-btn tactile-btn py-2 rounded-xl text-xs font-semibold border">10 题</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 错题重练入口（有错题时突出显示） -->
+      <button id="btn-review-mistakes" class="hidden tactile-btn w-full rounded-2xl p-3.5 bg-[var(--card)] border-2 border-[var(--warning)] flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-2xl shrink-0">💪</span>
+          <div class="min-w-0">
+            <div class="font-bold text-sm">错题大挑战</div>
+            <div id="review-mistakes-desc" class="text-xs text-[var(--muted-foreground)] truncate">把刚才拼错的单词再拿下一次</div>
+          </div>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">开始</span>
+      </button>
+
+      <!-- 单元卡片列表 -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">选择单元词包</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">点击即可开始闯关</span>
+        </div>
+        <div id="deck-grid" class="grid grid-cols-2 gap-2.5"></div>
+      </section>
+    </main>
+
+    <!-- 视图 2：拼写游戏主体 -->
+    <main id="view-game" class="hidden flex-col gap-3 fade-in">
+      <!-- 进度条与连对 -->
+      <div class="flex items-center gap-2.5">
+        <button id="btn-quit-game" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-xs font-medium shrink-0">
+          ← 退出
+        </button>
+        <div class="flex-1 h-3 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden" role="progressbar" aria-label="本关进度">
+          <div id="progress-fill" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-xs font-bold tabular-nums shrink-0 text-[var(--muted-foreground)]">
+          <span id="progress-text">1/5</span>
+        </div>
+        <div id="streak-pill" class="hidden text-xs font-bold px-2 py-0.5 rounded-full tint-success text-[var(--foreground)] shrink-0 tabular-nums">
+          🔥 0
+        </div>
+      </div>
+
+      <!-- 题目卡片 -->
+      <section id="question-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-3">
+        <div class="w-full flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="game-deck-label" class="font-medium truncate">动物朋友</span>
+          <span id="game-diff-label" class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium shrink-0">普通模式</span>
+        </div>
+
+        <!-- 图片/听写提示区 -->
+        <div class="flex flex-col items-center text-center gap-1 py-1">
+          <div id="word-emoji" class="text-6xl sm:text-7xl leading-none select-none my-1">🐶</div>
+          <div id="word-zh" class="text-xl font-bold tracking-wide">小狗</div>
+          <div id="word-subhint" class="text-xs text-[var(--muted-foreground)] min-h-[16px]"></div>
+        </div>
+
+        <!-- 发音按钮 -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btn-speak" class="tactile-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">
+            <span id="speak-icon" aria-hidden="true">🔊</span>
+            <span id="speak-text">听发音</span>
+          </button>
+          <button id="btn-speak-slow" class="tactile-btn flex items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">
+            <span aria-hidden="true">🐢</span>
+            <span>慢速</span>
+          </button>
+          <button id="btn-hint" class="tactile-btn flex items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">
+            <span aria-hidden="true">💡</span>
+            <span id="hint-label">提示字母</span>
+          </button>
+        </div>
+        <div id="tts-notice" class="hidden w-full rounded-xl px-3 py-2 text-xs leading-relaxed tint-warning border border-[var(--warning)] text-[var(--foreground)] text-center"></div>
+
+        <!-- 字母输入格子 -->
+        <div id="letter-slots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 py-2 min-h-[64px]" aria-live="polite"></div>
+
+        <!-- 隐藏输入框支持手机/电脑实体键盘聚焦 -->
+        <input id="hidden-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="none" class="sr-only" aria-label="输入单词字母" />
+
+        <!-- 反馈文字 -->
+        <div id="feedback-box" class="w-full min-h-[42px] rounded-xl px-3 py-2 text-center text-sm font-semibold flex flex-col items-center justify-center gap-0.5 hidden"></div>
+
+        <!-- 主操作按钮 -->
+        <div class="w-full flex items-center gap-2 pt-1">
+          <button id="btn-clear" class="tactile-btn px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold shrink-0">
+            清空
+          </button>
+          <button id="btn-submit" class="tactile-btn flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold disabled:opacity-50">
+            检查拼写
+          </button>
+          <button id="btn-next" class="hidden tactile-btn flex-1 py-2.5 rounded-xl bg-[var(--success)] text-[var(--primary-foreground)] text-sm font-bold">
+            下一题 →
+          </button>
+        </div>
+      </section>
+
+      <!-- 内置大号字母键盘（手机上不弹系统键盘、不遮挡画面） -->
+      <section aria-label="字母键盘" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-2.5 space-y-1.5">
+        <div id="keyboard-rows" class="space-y-1.5"></div>
+        <div class="flex items-center justify-between px-1 pt-0.5 text-xs text-[var(--muted-foreground)]">
+          <span>点按钮或直接用键盘输入字母</span>
+          <span id="input-mode-hint">回车检查</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- 视图 3：结算页面 -->
+    <main id="view-summary" class="hidden flex-col gap-3 fade-in">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-3">
+        <div id="summary-trophy" class="text-5xl">🏆</div>
+        <div>
+          <h2 id="summary-title" class="text-xl font-bold">闯关完成！</h2>
+          <p id="summary-subtitle" class="text-xs text-[var(--muted-foreground)] mt-1">太棒了，继续保持！</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">获得星星</div>
+            <div id="summary-stars" class="text-lg font-bold tabular-nums mt-0.5">⭐ 0</div>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">一次拼对</div>
+            <div id="summary-accuracy" class="text-lg font-bold tabular-nums mt-0.5">0%</div>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">需要巩固</div>
+            <div id="summary-missed" class="text-lg font-bold tabular-nums mt-0.5">0 词</div>
+          </div>
+        </div>
+
+        <div id="summary-words" class="text-left space-y-1.5 pt-2 max-h-60 overflow-y-auto"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button id="btn-retry-missed" class="hidden tactile-btn flex-1 py-2.5 rounded-xl bg-[var(--warning)] text-[var(--foreground)] font-bold text-sm">
+            再练错题
+          </button>
+          <button id="btn-play-again" class="tactile-btn flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm">
+            再玩一关
+          </button>
+          <button id="btn-summary-home" class="tactile-btn flex-1 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold text-sm">
+            换个单元
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 视图 4：家长词库管理 -->
+    <main id="view-parent" class="hidden flex-col gap-3 fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-parent-back" class="tactile-btn px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-xs font-semibold">
+          ← 返回游戏
+        </button>
+        <div class="text-sm font-bold">家长词库与学习记录</div>
+        <button id="btn-reset-progress" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          重置进度
+        </button>
+      </div>
+
+      <!-- 批量导入自定义单词 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+        <div>
+          <h2 class="text-sm font-bold">添加课本单词（我的词包）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每行一个单词，格式：<code class="px-1 rounded bg-[var(--background)]">apple 苹果</code> 或只写英文 <code class="px-1 rounded bg-[var(--background)]">apple</code></p>
+        </div>
+        <textarea id="custom-words-input" rows="4" placeholder="例如：&#10;pencil 铅笔&#10;teacher 老师&#10;window 窗户&#10;rabbit 兔子" class="w-full rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-import-words" class="tactile-btn px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+            保存到「我的词包」
+          </button>
+          <span id="import-status" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+      </section>
+
+      <!-- 当前自定义词包列表 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">我的词包（<span id="custom-count">0</span> 词）</h3>
+          <button id="btn-clear-custom" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)]">清空自定义</button>
+        </div>
+        <div id="custom-words-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </section>
+
+      <!-- 错题与掌握统计 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">当前待巩固错题（<span id="parent-mistake-count">0</span> 词）</h3>
+          <button id="btn-clear-mistakes" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)]">清空错题本</button>
+        </div>
+        <div id="parent-mistakes-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ====== 剑桥英语1 (Pre A1 Starters) 精选核心词包 ======
+    const DEFAULT_DECKS = [
+      {
+        id: 'animals',
+        title: '动物朋友',
+        emoji: '🐶',
+        desc: '10 个常见动物',
+        words: [
+          { word: 'cat', zh: '小猫', emoji: '🐱', hint: '喵喵叫的宠物' },
+          { word: 'dog', zh: '小狗', emoji: '🐶', hint: '汪汪叫的朋友' },
+          { word: 'bird', zh: '小鸟', emoji: '🐦', hint: '会在天上飞' },
+          { word: 'fish', zh: '小鱼', emoji: '🐟', hint: '在水里游' },
+          { word: 'duck', zh: '鸭子', emoji: '🦆', hint: '嘎嘎叫会游泳' },
+          { word: 'frog', zh: '青蛙', emoji: '🐸', hint: '绿色的跳跳高手' },
+          { word: 'bear', zh: '熊', emoji: '🐻', hint: '喜欢吃蜂蜜' },
+          { word: 'lion', zh: '狮子', emoji: '🦁', hint: '草原之王' },
+          { word: 'cow', zh: '奶牛', emoji: '🐮', hint: '会产牛奶' },
+          { word: 'horse', zh: '马', emoji: '🐴', hint: '跑得很快' }
+        ]
+      },
+      {
+        id: 'food',
+        title: '水果与食物',
+        emoji: '🍎',
+        desc: '10 个美味单词',
+        words: [
+          { word: 'apple', zh: '苹果', emoji: '🍎', hint: '红红脆脆的水果' },
+          { word: 'banana', zh: '香蕉', emoji: '🍌', hint: '弯弯的黄色水果' },
+          { word: 'grape', zh: '葡萄', emoji: '🍇', hint: '一串紫色的水果' },
+          { word: 'egg', zh: '鸡蛋', emoji: '🥚', hint: '早餐常吃' },
+          { word: 'milk', zh: '牛奶', emoji: '🥛', hint: '白色的饮料' },
+          { word: 'cake', zh: '蛋糕', emoji: '🎂', hint: '生日会吃它' },
+          { word: 'bread', zh: '面包', emoji: '🍞', hint: '烤得香香的' },
+          { word: 'pear', zh: '梨', emoji: '🍐', hint: '甜脆多汁' },
+          { word: 'rice', zh: '米饭', emoji: '🍚', hint: '主食白米饭' },
+          { word: 'water', zh: '水', emoji: '💧', hint: '每天都要喝' }
+        ]
+      },
+      {
+        id: 'colors',
+        title: '缤纷颜色',
+        emoji: '🎨',
+        desc: '10 个基础颜色',
+        words: [
+          { word: 'red', zh: '红色', emoji: '🔴', hint: '草莓的颜色' },
+          { word: 'blue', zh: '蓝色', emoji: '🔵', hint: '大海的颜色' },
+          { word: 'green', zh: '绿色', emoji: '🟢', hint: '树叶的颜色' },
+          { word: 'yellow', zh: '黄色', emoji: '🟡', hint: '太阳的颜色' },
+          { word: 'pink', zh: '粉红色', emoji: '🩷', hint: '桃花的颜色' },
+          { word: 'black', zh: '黑色', emoji: '⚫', hint: '夜空的颜色' },
+          { word: 'white', zh: '白色', emoji: '⚪', hint: '雪花的颜色' },
+          { word: 'brown', zh: '棕色', emoji: '🟤', hint: '巧克力的颜色' },
+          { word: 'orange', zh: '橙色', emoji: '🟠', hint: '橘子的颜色' },
+          { word: 'purple', zh: '紫色', emoji: '🟣', hint: '茄子的颜色' }
+        ]
+      },
+      {
+        id: 'school',
+        title: '文具与教室',
+        emoji: '🎒',
+        desc: '10 个学习用品',
+        words: [
+          { word: 'book', zh: '书本', emoji: '📖', hint: '用来阅读' },
+          { word: 'pen', zh: '钢笔/水笔', emoji: '🖊️', hint: '用来写字' },
+          { word: 'pencil', zh: '铅笔', emoji: '✏️', hint: '写错了能擦掉' },
+          { word: 'bag', zh: '书包', emoji: '🎒', hint: '背着去上学' },
+          { word: 'desk', zh: '书桌', emoji: '🪵', hint: '教室里的课桌' },
+          { word: 'ruler', zh: '尺子', emoji: '📏', hint: '画直线用它' },
+          { word: 'door', zh: '门', emoji: '🚪', hint: '进出教室推开它' },
+          { word: 'chair', zh: '椅子', emoji: '🪑', hint: '坐下用的' },
+          { word: 'clock', zh: '时钟', emoji: '🕰️', hint: '看时间用它' },
+          { word: 'board', zh: '黑板/白板', emoji: '📋', hint: '老师写字的地方' }
+        ]
+      },
+      {
+        id: 'body',
+        title: '家庭与身体',
+        emoji: '👋',
+        desc: '10 个高频词汇',
+        words: [
+          { word: 'mum', zh: '妈妈', emoji: '👩', hint: '英式拼写是 m-u-m' },
+          { word: 'dad', zh: '爸爸', emoji: '👨', hint: '超级英雄' },
+          { word: 'baby', zh: '宝宝', emoji: '👶', hint: '小小的小朋友' },
+          { word: 'eye', zh: '眼睛', emoji: '👁️', hint: '用来看世界' },
+          { word: 'ear', zh: '耳朵', emoji: '👂', hint: '用来听声音' },
+          { word: 'nose', zh: '鼻子', emoji: '👃', hint: '用来闻香味' },
+          { word: 'hand', zh: '手', emoji: '✋', hint: '拍拍小手' },
+          { word: 'foot', zh: '脚', emoji: '🦶', hint: '穿鞋子用的' },
+          { word: 'leg', zh: '腿', emoji: '🦵', hint: '跑步离不开它' },
+          { word: 'head', zh: '头', emoji: '🙂', hint: '戴帽子在上面' }
+        ]
+      },
+      {
+        id: 'numbers',
+        title: '数字 1 到 10',
+        emoji: '🔢',
+        desc: '10 个必背数字',
+        words: [
+          { word: 'one', zh: '一 (1)', emoji: '1️⃣', hint: '第一' },
+          { word: 'two', zh: '二 (2)', emoji: '2️⃣', hint: '一双' },
+          { word: 'three', zh: '三 (3)', emoji: '3️⃣', hint: 'th 咬舌音' },
+          { word: 'four', zh: '四 (4)', emoji: '4️⃣', hint: '四季' },
+          { word: 'five', zh: '五 (5)', emoji: '5️⃣', hint: '击掌 High five' },
+          { word: 'six', zh: '六 (6)', emoji: '6️⃣', hint: 's-i-x' },
+          { word: 'seven', zh: '七 (7)', emoji: '7️⃣', hint: '一周有几天？' },
+          { word: 'eight', zh: '八 (8)', emoji: '8️⃣', hint: '中间有 gh 不发音' },
+          { word: 'nine', zh: '九 (9)', emoji: '9️⃣', hint: 'n-i-n-e' },
+          { word: 'ten', zh: '十 (10)', emoji: '🔟', hint: '十根手指头' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'cambridge_spelling_v1';
+
+    // ====== 安全读写本地存储 ======
+    function loadState() {
+      const fallback = {
+        totalStars: 0,
+        soundEnabled: true,
+        difficulty: 'normal', // easy | normal | dictation
+        roundSize: 5,
+        customWords: [], // { word, zh, emoji, hint }
+        mistakes: {},    // { [word]: { word, zh, emoji, hint, count } }
+        mastered: {}     // { [word]: count }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return { ...fallback, ...parsed, customWords: Array.isArray(parsed.customWords) ? parsed.customWords : [] };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in sandboxed frames
+      }
+    }
+
+    let state = loadState();
+
+    // ====== 当前游戏会话 ======
+    let session = {
+      deckId: null,
+      deckTitle: '',
+      queue: [],
+      index: 0,
+      typed: '',
+      lockedIndices: new Set(), // 提示锁定的字母下标
+      usedHintThisWord: false,
+      firstTryWrong: false,
+      checked: false,
+      isCorrect: false,
+      streak: 0,
+      starsEarned: 0,
+      results: [] // { item, firstTry, usedHint, attempts }
+    };
+
+    // ====== Web Audio 柔和音效 ======
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!state.soundEnabled) return null;
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainPeak = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function sfxKey() {
+      playTone(520, 0.045, 'triangle', 0.05);
+    }
+    function sfxDelete() {
+      playTone(300, 0.05, 'triangle', 0.045);
+    }
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'sine', 0.09, 0);
+      playTone(659.25, 0.12, 'sine', 0.09, 0.09);
+      playTone(783.99, 0.22, 'sine', 0.11, 0.18);
+    }
+    function sfxWrong() {
+      playTone(230, 0.14, 'triangle', 0.08, 0);
+      playTone(190, 0.18, 'triangle', 0.08, 0.12);
+    }
+    function sfxFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.18, 'sine', 0.1, i * 0.11));
+    }
+
+    // ====== 语音朗读（优先本地英式英语，兼容 iOS/Android/Chrome 并带失败提示） ======
+    let cachedVoices = [];
+    let ttsWatchdog = null;
+    let activeUtterance = null; // 防止部分浏览器提前回收 utterance 对象
+
+    function refreshVoices() {
+      if (!('speechSynthesis' in window) || !window.speechSynthesis.getVoices) return [];
+      try {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        cachedVoices = [];
+      }
+      return cachedVoices;
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+    }
+
+    function setSpeakingUI(isSpeaking) {
+      const icon = document.getElementById('speak-icon');
+      const label = document.getElementById('speak-text');
+      if (!icon || !label) return;
+      icon.textContent = isSpeaking ? '🔉' : '🔊';
+      label.textContent = isSpeaking ? '朗读中…' : '听发音';
+    }
+
+    function setTtsNotice(msg) {
+      const el = document.getElementById('tts-notice');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function pickBestEnglishVoice(preferLocal = true) {
+      const voices = cachedVoices.length ? cachedVoices : refreshVoices();
+      if (!voices.length) return null;
+      const isEnGB = v => /en[-_]GB/i.test(v.lang);
+      const isEn = v => /^en([-_]|$)/i.test(v.lang);
+      if (preferLocal) {
+        return voices.find(v => isEnGB(v) && v.localService)
+          || voices.find(v => isEn(v) && v.localService)
+          || voices.find(isEnGB)
+          || voices.find(isEn)
+          || null;
+      }
+      return voices.find(isEnGB) || voices.find(isEn) || null;
+    }
+
+    function speakWord(text, rate = 0.9, options = {}) {
+      const { isAuto = false, allowRetry = true, forceNoVoice = false } = options;
+      if (!text) return;
+      if (isAuto && !state.soundEnabled) return;
+
+      if (ttsWatchdog) {
+        clearTimeout(ttsWatchdog);
+        ttsWatchdog = null;
+      }
+
+      const supported = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+      if (!supported) {
+        setSpeakingUI(false);
+        if (!isAuto) {
+          setTtsNotice('当前预览窗口或浏览器不支持语音朗读。请将此 HTML 文件保存到手机或电脑，用 Safari / Chrome 直接打开即可发音。');
+        }
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      try {
+        // Chrome 长时间空闲后可能处于 paused 状态
+        if (synth.paused) synth.resume();
+
+        // 避免 Chrome/Safari 同步 cancel()+speak() 吞掉新语音
+        const needReset = synth.speaking || synth.pending;
+        if (needReset) synth.cancel();
+
+        const runSpeak = () => {
+          const utter = new SpeechSynthesisUtterance(text);
+          activeUtterance = utter;
+
+          const voice = forceNoVoice ? null : pickBestEnglishVoice(true);
+          if (voice) {
+            utter.voice = voice;
+            utter.lang = voice.lang || 'en-GB';
+          } else {
+            utter.lang = 'en-GB';
+          }
+          utter.rate = rate;
+          utter.pitch = 1.02;
+          utter.volume = 1;
+
+          let started = false;
+          utter.onstart = () => {
+            started = true;
+            if (ttsWatchdog) {
+              clearTimeout(ttsWatchdog);
+              ttsWatchdog = null;
+            }
+            setTtsNotice('');
+            setSpeakingUI(true);
+          };
+          utter.onend = () => {
+            if (ttsWatchdog) {
+              clearTimeout(ttsWatchdog);
+              ttsWatchdog = null;
+            }
+            setSpeakingUI(false);
+            if (activeUtterance === utter) activeUtterance = null;
+          };
+          utter.onerror = (ev) => {
+            if (ttsWatchdog) {
+              clearTimeout(ttsWatchdog);
+              ttsWatchdog = null;
+            }
+            setSpeakingUI(false);
+            if (activeUtterance === utter) activeUtterance = null;
+            // cancel 产生的 interrupted/canceled 属于正常打断，不提示错误
+            if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+            if (allowRetry && !forceNoVoice) {
+              speakWord(text, rate, { isAuto, allowRetry: false, forceNoVoice: true });
+              return;
+            }
+            if (!isAuto) {
+              const reason = ev && ev.error ? `（${ev.error}）` : '';
+              setTtsNotice(`未能播放发音${reason}。请检查设备音量/静音键，或改用 Safari / Chrome 直接打开本页面；如在 App 内预览，可能是预览窗屏蔽了语音功能。`);
+            }
+          };
+
+          synth.speak(utter);
+
+          // 部分内置 WebView/预览框调用 speak() 后既不报错也不出声，用短超时给出友好提示
+          if (!isAuto) {
+            ttsWatchdog = setTimeout(() => {
+              ttsWatchdog = null;
+              if (!started && !synth.speaking) {
+                if (allowRetry && !forceNoVoice) {
+                  speakWord(text, rate, { isAuto: false, allowRetry: false, forceNoVoice: true });
+                } else {
+                  setSpeakingUI(false);
+                  const noVoiceTip = cachedVoices.length === 0 ? '（当前环境未检测到系统语音包）' : '';
+                  setTtsNotice(`没有检测到语音输出${noVoiceTip}。常见原因：聊天预览窗限制了发声、手机开了静音模式，或当前浏览器不支持英文朗读。建议下载此 HTML 文件后用 Safari / Chrome 直接打开。`);
+                }
+              }
+            }, 1300);
+          }
+        };
+
+        // 仅在刚 cancel() 过旧语音时延迟一个极短节拍，其余情况保持在用户点击手势内同步播报
+        if (needReset) {
+          setTimeout(runSpeak, 60);
+        } else {
+          runSpeak();
+        }
+      } catch (e) {
+        setSpeakingUI(false);
+        if (!isAuto) {
+          setTtsNotice('发音启动失败，请尝试用 Safari / Chrome 直接打开此文件后再点「听发音」。');
+        }
+      }
+    }
+
+    // ====== 彩带小动画 ======
+    function burstEmoji(emojis = ['⭐', '🎉', '✨', '🌟']) {
+      const rect = document.getElementById('question-card').getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.45;
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = (cx + (Math.random() - 0.5) * 140) + 'px';
+        el.style.top = (cy + (Math.random() - 0.5) * 30) + 'px';
+        el.style.animationDelay = (Math.random() * 0.12) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    // ====== 视图切换 ======
+    const views = {
+      home: document.getElementById('view-home'),
+      game: document.getElementById('view-game'),
+      summary: document.getElementById('view-summary'),
+      parent: document.getElementById('view-parent')
+    };
+
+    let currentView = 'home';
+    function showView(name) {
+      currentView = name;
+      Object.entries(views).forEach(([k, el]) => {
+        if (k === name) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      if (name === 'home') renderHome();
+      if (name === 'parent') renderParent();
+      if (name === 'game') {
+        updateHeader();
+      }
+    }
+
+    function updateHeader() {
+      document.getElementById('total-stars').textContent = state.totalStars;
+      document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function getAllDecks() {
+      const decks = [...DEFAULT_DECKS];
+      if (state.customWords.length > 0) {
+        decks.unshift({
+          id: 'custom',
+          title: '我的课本词包',
+          emoji: '📘',
+          desc: `${state.customWords.length} 个自定义单词`,
+          words: state.customWords
+        });
+      }
+      return decks;
+    }
+
+    // ====== 渲染首页 ======
+    function renderHome() {
+      updateHeader();
+
+      // 难度按钮样式
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        const active = btn.dataset.diff === state.difficulty;
+        btn.className = 'diff-btn tactile-btn py-2 px-1 rounded-xl text-xs font-semibold border ' + (
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        );
+      });
+
+      // 题数按钮样式
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        const active = Number(btn.dataset.count) === state.roundSize;
+        btn.className = 'count-btn tactile-btn py-2 rounded-xl text-xs font-semibold border ' + (
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        );
+      });
+
+      // 错题入口
+      const mistakeList = Object.values(state.mistakes);
+      const badge = document.getElementById('badge-mistake-count');
+      const reviewBtn = document.getElementById('btn-review-mistakes');
+      if (mistakeList.length > 0) {
+        badge.textContent = `错题 ${mistakeList.length}`;
+        badge.classList.remove('hidden');
+        reviewBtn.classList.remove('hidden');
+        document.getElementById('review-mistakes-desc').textContent = `还有 ${mistakeList.length} 个词需要巩固：${mistakeList.slice(0, 4).map(m => m.word).join(', ')}${mistakeList.length > 4 ? '…' : ''}`;
+      } else {
+        badge.classList.add('hidden');
+        reviewBtn.classList.add('hidden');
+      }
+
+      // 渲染单元卡片
+      const grid = document.getElementById('deck-grid');
+      grid.innerHTML = '';
+      getAllDecks().forEach(deck => {
+        const masteredInDeck = deck.words.filter(w => state.mastered[w.word.toLowerCase()]).length;
+        const pct = deck.words.length ? Math.round((masteredInDeck / deck.words.length) * 100) : 0;
+        const card = document.createElement('button');
+        card.className = 'tactile-btn bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-left flex flex-col gap-2 hover:border-[var(--primary)]';
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-3xl leading-none">${deck.emoji}</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">${masteredInDeck}/${deck.words.length}</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm leading-tight">${escapeHtml(deck.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(deck.desc)}</div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full bg-[var(--success)] transition-all" style="width:${pct}%"></div>
+          </div>
+        `;
+        card.addEventListener('click', () => startGame(deck.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ====== 启动关卡 ======
+    function startGame(deckId, customQueue = null) {
+      let words = [];
+      let title = '';
+      if (deckId === 'mistakes') {
+        words = Object.values(state.mistakes);
+        title = '错题大挑战';
+      } else {
+        const deck = getAllDecks().find(d => d.id === deckId) || DEFAULT_DECKS[0];
+        words = deck.words;
+        title = deck.title;
+      }
+
+      if (!words || words.length === 0) return;
+
+      const queue = customQueue
+        ? [...customQueue]
+        : shuffle(words).slice(0, Math.min(state.roundSize, words.length));
+
+      session = {
+        deckId,
+        deckTitle: title,
+        queue,
+        index: 0,
+        typed: '',
+        lockedIndices: new Set(),
+        usedHintThisWord: false,
+        firstTryWrong: false,
+        checked: false,
+        isCorrect: false,
+        streak: 0,
+        starsEarned: 0,
+        results: []
+      };
+
+      showView('game');
+      loadCurrentWord();
+    }
+
+    function currentItem() {
+      return session.queue[session.index];
+    }
+
+    function targetWord() {
+      return currentItem().word.toLowerCase().trim();
+    }
+
+    function loadCurrentWord() {
+      const item = currentItem();
+      const target = targetWord();
+
+      session.typed = '';
+      session.lockedIndices = new Set();
+      session.usedHintThisWord = false;
+      session.firstTryWrong = false;
+      session.checked = false;
+      session.isCorrect = false;
+
+      // 简单模式自动填入首字母
+      if (state.difficulty === 'easy' && target.length > 0) {
+        session.typed = target[0];
+        session.lockedIndices.add(0);
+      }
+
+      document.getElementById('game-deck-label').textContent = session.deckTitle;
+      const diffNames = { easy: '简单 · 首字母提示', normal: '普通 · 自由拼写', dictation: '听写 · 只听发音' };
+      document.getElementById('game-diff-label').textContent = diffNames[state.difficulty] || '普通';
+
+      const pct = Math.round((session.index / session.queue.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${session.index + 1}/${session.queue.length}`;
+
+      const streakPill = document.getElementById('streak-pill');
+      if (session.streak >= 2) {
+        streakPill.textContent = `🔥 连对 ${session.streak}`;
+        streakPill.classList.remove('hidden');
+      } else {
+        streakPill.classList.add('hidden');
+      }
+
+      // 听写模式隐藏中文与提示
+      if (state.difficulty === 'dictation') {
+        document.getElementById('word-emoji').textContent = '🎧';
+        document.getElementById('word-zh').textContent = '听发音，拼出单词';
+        document.getElementById('word-subhint').textContent = `共 ${target.length} 个字母`;
+      } else {
+        document.getElementById('word-emoji').textContent = item.emoji || '📘';
+        document.getElementById('word-zh').textContent = item.zh || '听发音拼出单词';
+        document.getElementById('word-subhint').textContent = item.hint ? `小提示：${item.hint}` : `共 ${target.length} 个字母`;
+      }
+
+      const fb = document.getElementById('feedback-box');
+      fb.classList.add('hidden');
+      fb.innerHTML = '';
+
+      document.getElementById('btn-submit').classList.remove('hidden');
+      document.getElementById('btn-next').classList.add('hidden');
+      document.getElementById('btn-clear').disabled = false;
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('hint-label').textContent = '提示字母';
+
+      setTtsNotice('');
+      setSpeakingUI(false);
+      renderSlots();
+      // 同步触发朗读，保留手机浏览器的点击手势上下文
+      speakWord(target, state.difficulty === 'dictation' ? 0.82 : 0.9, { isAuto: true });
+    }
+
+    function renderSlots(status = 'typing') {
+      const target = targetWord();
+      const typed = session.typed;
+      const container = document.getElementById('letter-slots');
+      container.innerHTML = '';
+
+      for (let i = 0; i < target.length; i++) {
+        const ch = typed[i] || '';
+        const isLocked = session.lockedIndices.has(i);
+        const isActive = status === 'typing' && i === typed.length;
+
+        const box = document.createElement('div');
+        let classes = 'slot-box rounded-xl border-2 flex items-center justify-center font-bold uppercase select-none ';
+
+        if (status === 'correct') {
+          classes += 'tint-success border-[var(--success)] text-[var(--foreground)] anim-pop';
+        } else if (status === 'wrong') {
+          if (ch.toLowerCase() === target[i]) {
+            classes += 'tint-success border-[var(--success)] text-[var(--foreground)]';
+          } else {
+            classes += 'tint-error border-[var(--error)] text-[var(--foreground)]';
+          }
+        } else if (isLocked) {
+          classes += 'bg-[var(--secondary)] border-primary-soft text-[var(--foreground)]';
+        } else if (ch) {
+          classes += 'bg-[var(--background)] border-[var(--primary)] text-[var(--foreground)] anim-pop';
+        } else {
+          classes += 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]';
+        }
+
+        if (isActive) classes += ' slot-active border-[var(--primary)]';
+
+        box.className = classes;
+        box.textContent = ch ? ch.toUpperCase() : '';
+        container.appendChild(box);
+      }
+
+      // 更新检查按钮可用态
+      document.getElementById('btn-submit').disabled = session.typed.length === 0 || session.checked;
+    }
+
+    function typeLetter(letter) {
+      if (session.checked || currentView !== 'game') return;
+      if (window._wrongFlashTimer) {
+        clearTimeout(window._wrongFlashTimer);
+        window._wrongFlashTimer = null;
+      }
+      const clean = letter.toLowerCase();
+      if (!/^[a-z]$/.test(clean)) return;
+      const target = targetWord();
+      if (session.typed.length >= target.length) return;
+      session.typed += clean;
+      sfxKey();
+      renderSlots('typing');
+    }
+
+    function deleteLetter() {
+      if (session.checked || currentView !== 'game') return;
+      if (window._wrongFlashTimer) {
+        clearTimeout(window._wrongFlashTimer);
+        window._wrongFlashTimer = null;
+      }
+      const target = targetWord();
+      if (session.typed.length === 0) return;
+      const lastIdx = session.typed.length - 1;
+      if (session.lockedIndices.has(lastIdx)) {
+        // 锁定提示字母不删除
+        sfxDelete();
+        return;
+      }
+      session.typed = session.typed.slice(0, -1);
+      sfxDelete();
+      renderSlots('typing');
+    }
+
+    function clearInput() {
+      if (session.checked || currentView !== 'game') return;
+      const target = targetWord();
+      let preserved = '';
+      for (let i = 0; i < target.length; i++) {
+        if (session.lockedIndices.has(i) && i === preserved.length) {
+          preserved += target[i];
+        } else {
+          break;
+        }
+      }
+      session.typed = preserved;
+      sfxDelete();
+      renderSlots('typing');
+    }
+
+    function giveHint() {
+      if (session.checked || currentView !== 'game') return;
+      const target = targetWord();
+      // 从左边找第一个还没填对的位置，自动填入并锁定
+      let revealIdx = -1;
+      for (let i = 0; i < target.length; i++) {
+        if (session.typed[i] !== target[i]) {
+          revealIdx = i;
+          break;
+        }
+      }
+      if (revealIdx === -1) return;
+      session.usedHintThisWord = true;
+      session.typed = target.slice(0, revealIdx + 1);
+      for (let i = 0; i <= revealIdx; i++) {
+        session.lockedIndices.add(i);
+      }
+      document.getElementById('hint-label').textContent = '再提示一个';
+      sfxKey();
+      renderSlots('typing');
+      if (revealIdx === target.length - 1) {
+        // 提示完最后一个字母后让孩子自己点检查，或者直接高亮
+        document.getElementById('btn-hint').disabled = true;
+      }
+    }
+
+    function showFeedback(type, title, detail = '') {
+      const fb = document.getElementById('feedback-box');
+      fb.classList.remove('hidden');
+      let tone = 'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]';
+      if (type === 'success') tone = 'tint-success text-[var(--foreground)] border border-[var(--success)]';
+      if (type === 'error') tone = 'tint-error text-[var(--foreground)] border border-[var(--error)]';
+      fb.className = `w-full min-h-[42px] rounded-xl px-3 py-2 text-center text-sm font-semibold flex flex-col items-center justify-center gap-0.5 ${tone}`;
+      fb.innerHTML = `<div>${escapeHtml(title)}</div>${detail ? `<div class="text-xs font-normal opacity-90">${escapeHtml(detail)}</div>` : ''}`;
+    }
+
+    function checkAnswer() {
+      if (session.checked || currentView !== 'game') return;
+      const item = currentItem();
+      const target = targetWord();
+      const guess = session.typed.toLowerCase();
+
+      if (guess.length < target.length) {
+        sfxWrong();
+        const slots = document.getElementById('letter-slots');
+        slots.classList.remove('anim-shake');
+        void slots.offsetWidth;
+        slots.classList.add('anim-shake');
+        showFeedback('error', `还差 ${target.length - guess.length} 个字母哦`, '把所有格子填满再检查');
+        return;
+      }
+
+      if (guess === target) {
+        session.checked = true;
+        session.isCorrect = true;
+        sfxCorrect();
+        renderSlots('correct');
+        burstEmoji(session.firstTryWrong ? ['👏', '✨'] : ['⭐', '🎉', '🌟', '👏']);
+
+        // 计算奖励星星
+        const starDelta = session.firstTryWrong ? 1 : (session.usedHintThisWord ? 1 : 2);
+        session.starsEarned += starDelta;
+        state.totalStars += starDelta;
+        updateHeader();
+
+        if (!session.firstTryWrong) {
+          session.streak += 1;
+          state.mastered[target] = (state.mastered[target] || 0) + 1;
+          // 从错题本移除（如果是在错题挑战里一次性拼对）
+          if (state.mistakes[target]) {
+            delete state.mistakes[target];
+          }
+        } else {
+          session.streak = 0;
+        }
+
+        session.results.push({
+          item,
+          firstTry: !session.firstTryWrong,
+          usedHint: session.usedHintThisWord
+        });
+
+        saveState();
+
+        const praise = session.firstTryWrong
+          ? '改对啦！太棒了！'
+          : (session.streak >= 3 ? `厉害！已经连对 ${session.streak} 题！` : '拼对啦！真聪明！');
+        showFeedback('success', `${praise}  +${starDelta}⭐`, `${target.toUpperCase()} — ${item.zh || ''}`);
+
+        // 听写模式下答对后揭示表情和中文
+        document.getElementById('word-emoji').textContent = item.emoji || '🎉';
+        document.getElementById('word-zh').textContent = item.zh || target;
+
+        document.getElementById('btn-submit').classList.add('hidden');
+        document.getElementById('btn-next').classList.remove('hidden');
+        document.getElementById('btn-next').textContent =
+          session.index === session.queue.length - 1 ? '查看成绩 →' : '下一题 →';
+        document.getElementById('btn-clear').disabled = true;
+        document.getElementById('btn-hint').disabled = true;
+
+        speakWord(target, 0.92, { isAuto: true });
+      } else {
+        // 拼错了：标出对错字母，记录进错题本，允许马上修正
+        session.firstTryWrong = true;
+        session.streak = 0;
+        sfxWrong();
+
+        state.mistakes[target] = {
+          word: target,
+          zh: item.zh || '',
+          emoji: item.emoji || '📘',
+          hint: item.hint || '',
+          count: (state.mistakes[target]?.count || 0) + 1
+        };
+        saveState();
+
+        renderSlots('wrong');
+        const slots = document.getElementById('letter-slots');
+        slots.classList.remove('anim-shake');
+        void slots.offsetWidth;
+        slots.classList.add('anim-shake');
+
+        // 找出第一个错误位置，提示孩子修改
+        let wrongCount = 0;
+        let firstWrongPos = -1;
+        for (let i = 0; i < target.length; i++) {
+          if (guess[i] !== target[i]) {
+            wrongCount++;
+            if (firstWrongPos === -1) firstWrongPos = i;
+          }
+        }
+        showFeedback(
+          'error',
+          `有 ${wrongCount} 个字母不对，再试试看！`,
+          `绿色是对的，红色要修改（也可以点「提示字母」帮忙）`
+        );
+        speakWord(target, 0.8, { isAuto: true });
+
+        // 保留正确前缀，让孩子更容易接着改（避免定时器重叠重播动画）
+        if (window._wrongFlashTimer) clearTimeout(window._wrongFlashTimer);
+        window._wrongFlashTimer = setTimeout(() => {
+          window._wrongFlashTimer = null;
+          if (!session.checked) {
+            renderSlots('typing');
+          }
+        }, 1200);
+      }
+    }
+
+    function nextQuestion() {
+      if (session.index < session.queue.length - 1) {
+        session.index += 1;
+        loadCurrentWord();
+      } else {
+        finishRound();
+      }
+    }
+
+    function finishRound() {
+      document.getElementById('progress-fill').style.width = '100%';
+      sfxFanfare();
+
+      const total = session.results.length;
+      const firstTryCorrect = session.results.filter(r => r.firstTry).length;
+      const accuracy = total ? Math.round((firstTryCorrect / total) * 100) : 0;
+      const missedItems = session.results.filter(r => !r.firstTry).map(r => r.item);
+
+      document.getElementById('summary-stars').textContent = `⭐ ${session.starsEarned}`;
+      document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('summary-missed').textContent = `${missedItems.length} 词`;
+
+      if (accuracy === 100) {
+        document.getElementById('summary-trophy').textContent = '🏆';
+        document.getElementById('summary-title').textContent = '全对通关！小小拼写冠军！';
+        document.getElementById('summary-subtitle').textContent = '每个单词都一次拼对了，太厉害了！';
+      } else if (accuracy >= 60) {
+        document.getElementById('summary-trophy').textContent = '🎉';
+        document.getElementById('summary-title').textContent = '闯关成功！表现真棒！';
+        document.getElementById('summary-subtitle').textContent = '把拼错的词再练一遍就全掌握啦';
+      } else {
+        document.getElementById('summary-trophy').textContent = '💪';
+        document.getElementById('summary-title').textContent = '完成了这一关！继续加油！';
+        document.getElementById('summary-subtitle').textContent = '多听发音、用「提示字母」慢慢练就会越来越快';
+      }
+
+      const wordsEl = document.getElementById('summary-words');
+      wordsEl.innerHTML = '';
+      session.results.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg leading-none">${r.item.emoji || '📘'}</span>
+            <span class="font-bold uppercase tracking-wide">${escapeHtml(r.item.word)}</span>
+            <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(r.item.zh || '')}</span>
+          </div>
+          <span class="font-semibold shrink-0">${r.firstTry ? (r.usedHint ? '💡 提示后对' : '✅ 一次对') : '🔁 需巩固'}</span>
+        `;
+        wordsEl.appendChild(row);
+      });
+
+      const retryBtn = document.getElementById('btn-retry-missed');
+      if (missedItems.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.onclick = () => startGame(session.deckId, shuffle(missedItems));
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      showView('summary');
+    }
+
+    // ====== 渲染内置大号键盘 ======
+    function buildKeyboard() {
+      const rows = [
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+        ['z', 'x', 'c', 'v', 'b', 'n', 'm', 'BACK']
+      ];
+      const container = document.getElementById('keyboard-rows');
+      container.innerHTML = '';
+
+      rows.forEach((row, rIdx) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'flex items-center justify-center gap-1 sm:gap-1.5 ' + (rIdx === 1 ? 'px-2 sm:px-3' : '');
+
+        row.forEach(key => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (key === 'BACK') {
+            btn.className = 'key-btn flex-[1.5] rounded-xl bg-[var(--secondary)] border border-[var(--border)] border-b-key text-sm font-bold flex items-center justify-center';
+            btn.textContent = '⌫';
+            btn.setAttribute('aria-label', '删除字母');
+            btn.addEventListener('click', deleteLetter);
+          } else {
+            btn.className = 'key-btn flex-1 rounded-xl bg-[var(--background)] border border-[var(--border)] border-b-key text-sm sm:text-base font-bold uppercase flex items-center justify-center hover:bg-[var(--secondary)]';
+            btn.textContent = key.toUpperCase();
+            btn.addEventListener('click', () => typeLetter(key));
+          }
+          rowEl.appendChild(btn);
+        });
+        container.appendChild(rowEl);
+      });
+    }
+
+    // ====== 家长词库管理 ======
+    function renderParent() {
+      updateHeader();
+      document.getElementById('custom-count').textContent = state.customWords.length;
+      const customList = document.getElementById('custom-words-list');
+      customList.innerHTML = '';
+
+      if (state.customWords.length === 0) {
+        customList.innerHTML = '<span class="text-[var(--muted-foreground)]">还没有添加自定义单词，在上面粘贴即可生成「我的课本词包」</span>';
+      } else {
+        state.customWords.forEach((w, idx) => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]';
+          pill.innerHTML = `<b class="uppercase">${escapeHtml(w.word)}</b><span class="text-[var(--muted-foreground)]">${escapeHtml(w.zh || '')}</span>`;
+          const del = document.createElement('button');
+          del.textContent = '×';
+          del.className = 'text-[var(--muted-foreground)] hover:text-[var(--error)] font-bold pl-0.5';
+          del.title = '删除这个单词';
+          del.onclick = () => {
+            state.customWords.splice(idx, 1);
+            saveState();
+            renderParent();
+          };
+          pill.appendChild(del);
+          customList.appendChild(pill);
+        });
+      }
+
+      const mistakes = Object.values(state.mistakes);
+      document.getElementById('parent-mistake-count').textContent = mistakes.length;
+      const mList = document.getElementById('parent-mistakes-list');
+      mList.innerHTML = '';
+      if (mistakes.length === 0) {
+        mList.innerHTML = '<span class="text-[var(--muted-foreground)]">目前没有待巩固错题，继续保持！</span>';
+      } else {
+        mistakes.forEach(m => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full tint-warning border border-[var(--warning)]';
+          pill.innerHTML = `<b class="uppercase">${escapeHtml(m.word)}</b><span class="text-[var(--muted-foreground)]">${escapeHtml(m.zh || '')} · 错${m.count || 1}次</span>`;
+          mList.appendChild(pill);
+        });
+      }
+    }
+
+    function importCustomWords() {
+      const raw = document.getElementById('custom-words-input').value;
+      const status = document.getElementById('import-status');
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        status.textContent = '请先输入至少一行单词';
+        return;
+      }
+
+      let added = 0;
+      const existing = new Set(state.customWords.map(w => w.word.toLowerCase()));
+
+      lines.forEach(line => {
+        // 支持 "apple 苹果", "apple,苹果", "apple，苹果", "apple - 苹果", 或仅 "apple"
+        const match = line.match(/^([a-zA-Z]+)(?:[\s,，:\-—]+(.+))?$/);
+        if (!match) return;
+        const word = match[1].toLowerCase();
+        const zh = (match[2] || '').trim();
+        if (existing.has(word)) return;
+        existing.add(word);
+        state.customWords.push({
+          word,
+          zh: zh || '课本单词',
+          emoji: '📘',
+          hint: zh ? `中文：${zh}` : `共 ${word.length} 个字母`
+        });
+        added++;
+      });
+
+      if (added > 0) {
+        saveState();
+        document.getElementById('custom-words-input').value = '';
+        status.textContent = `已成功添加 ${added} 个新单词！`;
+        renderParent();
+      } else {
+        status.textContent = '没有检测到新的有效英文单词（请用纯字母）';
+      }
+    }
+
+    // ====== 绑定事件 ======
+    document.getElementById('btn-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-parent').addEventListener('click', () => showView('parent'));
+    document.getElementById('btn-parent-back').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-quit-game').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-summary-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-play-again').addEventListener('click', () => startGame(session.deckId));
+    document.getElementById('btn-review-mistakes').addEventListener('click', () => startGame('mistakes'));
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateHeader();
+    });
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.difficulty = btn.dataset.diff;
+        saveState();
+        renderHome();
+      });
+    });
+
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.roundSize = Number(btn.dataset.count);
+        saveState();
+        renderHome();
+      });
+    });
+
+    document.getElementById('btn-speak').addEventListener('click', () => {
+      getAudioCtx();
+      speakWord(targetWord(), 0.9, { isAuto: false });
+    });
+    document.getElementById('btn-speak-slow').addEventListener('click', () => {
+      getAudioCtx();
+      speakWord(targetWord(), 0.62, { isAuto: false });
+    });
+    document.getElementById('btn-hint').addEventListener('click', giveHint);
+    document.getElementById('btn-clear').addEventListener('click', clearInput);
+    document.getElementById('btn-submit').addEventListener('click', checkAnswer);
+    document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+    document.getElementById('btn-import-words').addEventListener('click', importCustomWords);
+    document.getElementById('btn-clear-custom').addEventListener('click', () => {
+      if (state.customWords.length === 0) return;
+      state.customWords = [];
+      saveState();
+      renderParent();
+    });
+    document.getElementById('btn-clear-mistakes').addEventListener('click', () => {
+      state.mistakes = {};
+      saveState();
+      renderParent();
+    });
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      state.totalStars = 0;
+      state.mastered = {};
+      state.mistakes = {};
+      saveState();
+      renderParent();
+    });
+
+    // 支持电脑实体键盘直接输入
+    window.addEventListener('keydown', (e) => {
+      if (currentView !== 'game') return;
+      if (e.target && (e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.target.id !== 'hidden-input'))) return;
+
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        typeLetter(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        deleteLetter();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (session.checked) {
+          nextQuestion();
+        } else {
+          checkAnswer();
+        }
+      }
+    });
+
+    // 初始化
+    buildKeyboard();
+    renderHome();
+  </script>
+</body>
+</html>
