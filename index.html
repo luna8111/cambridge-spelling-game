@@ -9,8 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="拼写闯关" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232563eb'/%3E%3Ctext x='50' y='67' font-size='56' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563eb'/%3E%3Ctext x='90' y='122' font-size='100' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <title>剑桥英语1 · 单词拼写闯关</title>
   <style>
     :root {
@@ -305,6 +306,21 @@
     .slot-active {
       transform: translateY(-2px);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .slot-space {
+      width: 18px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 420px) {
+      .slot-space {
+        width: 12px;
+        height: 44px;
+      }
     }
 
     @keyframes popIn {
@@ -738,6 +754,90 @@
           { word: 'eight', zh: '八 (8)', emoji: '8️⃣', hint: '中间有 gh 不发音' },
           { word: 'nine', zh: '九 (9)', emoji: '9️⃣', hint: 'n-i-n-e' },
           { word: 'ten', zh: '十 (10)', emoji: '🔟', hint: '十根手指头' }
+        ]
+      },
+      {
+        id: 'zoo',
+        title: '动物园与极地',
+        emoji: '🦒',
+        desc: '10 个新增动物词',
+        words: [
+          { word: 'whale', zh: '鲸鱼', emoji: '🐋', hint: '大海里最大的动物' },
+          { word: 'penguin', zh: '企鹅', emoji: '🐧', hint: '穿着燕尾服不会飞的鸟' },
+          { word: 'polar bear', zh: '北极熊', emoji: '🐻‍❄️', hint: '住在冰天雪地的白熊' },
+          { word: 'giraffe', zh: '长颈鹿', emoji: '🦒', hint: '脖子长长的高个子' },
+          { word: 'leopard', zh: '豹子', emoji: '🐆', hint: '身上有斑点跑得快' },
+          { word: 'ostrich', zh: '鸵鸟', emoji: '🐦', hint: '不会飞但跑得超快的大鸟' },
+          { word: 'elephant', zh: '大象', emoji: '🐘', hint: '长鼻子大耳朵' },
+          { word: 'hippo', zh: '河马', emoji: '🦛', hint: '大嘴巴爱泡在水里' },
+          { word: 'kangaroo', zh: '袋鼠', emoji: '🦘', hint: '肚皮上有口袋会跳' },
+          { word: 'monkey', zh: '猴子', emoji: '🐒', hint: '爱吃香蕉会爬树' }
+        ]
+      },
+      {
+        id: 'nature_animals',
+        title: '小动物与海洋',
+        emoji: '🦊',
+        desc: '7 个新增动物词',
+        words: [
+          { word: 'fox', zh: '狐狸', emoji: '🦊', hint: '红褐色的大尾巴' },
+          { word: 'goat', zh: '山羊', emoji: '🐐', hint: '有胡子爱爬山' },
+          { word: 'ox', zh: '公牛', emoji: '🐂', hint: '只有两个字母的牛' },
+          { word: 'iguana', zh: '鬣蜥', emoji: '🦎', hint: '绿色的长尾巴蜥蜴' },
+          { word: 'ant', zh: '蚂蚁', emoji: '🐜', hint: '小小个子力气大' },
+          { word: 'octopus', zh: '章鱼', emoji: '🐙', hint: '有八条长长的腕足' },
+          { word: 'jellyfish', zh: '水母', emoji: '🪼', hint: '海里像雨伞一样游' }
+        ]
+      },
+      {
+        id: 'people',
+        title: '家人与人物',
+        emoji: '👨‍👩‍👧',
+        desc: '11 个新增人物词',
+        words: [
+          { word: 'family', zh: '家庭/家人', emoji: '👨‍👩‍👧‍👦', hint: '相亲相爱的一家人' },
+          { word: 'mother', zh: '妈妈/母亲', emoji: '👩', hint: 'm-o-t-h-e-r' },
+          { word: 'father', zh: '爸爸/父亲', emoji: '👨', hint: 'f-a-t-h-e-r' },
+          { word: 'sister', zh: '姐妹', emoji: '👧', hint: '姐姐或妹妹' },
+          { word: 'brother', zh: '兄弟', emoji: '👦', hint: '哥哥或弟弟' },
+          { word: 'parent', zh: '家长/父母', emoji: '👪', hint: '爸爸或妈妈' },
+          { word: 'friend', zh: '朋友', emoji: '🤝', hint: '一起玩的好伙伴' },
+          { word: 'teacher', zh: '老师', emoji: '🧑‍🏫', hint: '在教室里教书' },
+          { word: 'student', zh: '学生', emoji: '🧑‍🎓', hint: '背书包去上学' },
+          { word: 'girl', zh: '女孩', emoji: '👧', hint: '扎辫子的小姑娘' },
+          { word: 'boy', zh: '男孩', emoji: '👦', hint: '戴帽子的男孩子' }
+        ]
+      },
+      {
+        id: 'actions',
+        title: '动作与本领',
+        emoji: '🏃',
+        desc: '6 个常用动词',
+        words: [
+          { word: 'fly', zh: '飞', emoji: '🕊️', hint: '像小鸟一样飞' },
+          { word: 'read', zh: '阅读/看书', emoji: '📖', hint: '打开书本读一读' },
+          { word: 'sing', zh: '唱歌', emoji: '🎤', hint: '跟着音乐唱起来' },
+          { word: 'draw', zh: '画画', emoji: '🎨', hint: '拿画笔画图' },
+          { word: 'swim', zh: '游泳', emoji: '🏊', hint: '在水里游来游去' },
+          { word: 'cook', zh: '做饭', emoji: '🍳', hint: '在厨房煮美味' }
+        ]
+      },
+      {
+        id: 'more_food',
+        title: '食物与日常物品',
+        emoji: '🍜',
+        desc: '10 个新增生活词',
+        words: [
+          { word: 'melon', zh: '甜瓜/哈密瓜', emoji: '🍈', hint: '圆圆甜甜的瓜' },
+          { word: 'noodles', zh: '面条', emoji: '🍜', hint: '结尾有 s 哦' },
+          { word: 'juice', zh: '果汁', emoji: '🧃', hint: '甜甜的饮料' },
+          { word: 'lemon', zh: '柠檬', emoji: '🍋', hint: '酸酸的黄色水果' },
+          { word: 'carrot', zh: '胡萝卜', emoji: '🥕', hint: '小兔子最爱吃' },
+          { word: 'table', zh: '桌子', emoji: '🍽️', hint: '四条腿的桌子' },
+          { word: 'eraser', zh: '橡皮擦', emoji: '🧽', hint: '写错了用来擦掉' },
+          { word: 'hat', zh: '帽子', emoji: '👒', hint: '戴在头上遮太阳' },
+          { word: 'kite', zh: '风筝', emoji: '🪁', hint: '有风就能放飞上天' },
+          { word: 'igloo', zh: '冰屋', emoji: '🧊', hint: '用冰块搭的小圆屋' }
         ]
       }
     ];
@@ -1234,15 +1334,21 @@
         streakPill.classList.add('hidden');
       }
 
+      const letterCount = target.replace(/\s+/g, '').length;
+      const wordParts = target.split(/\s+/).length;
+      const countText = wordParts > 1 ? `共 ${letterCount} 个字母（${wordParts} 个单词）` : `共 ${letterCount} 个字母`;
+
       // 听写模式隐藏中文与提示
       if (state.difficulty === 'dictation') {
         document.getElementById('word-emoji').textContent = '🎧';
         document.getElementById('word-zh').textContent = '听发音，拼出单词';
-        document.getElementById('word-subhint').textContent = `共 ${target.length} 个字母`;
+        document.getElementById('word-subhint').textContent = countText;
       } else {
         document.getElementById('word-emoji').textContent = item.emoji || '📘';
         document.getElementById('word-zh').textContent = item.zh || '听发音拼出单词';
-        document.getElementById('word-subhint').textContent = item.hint ? `小提示：${item.hint}` : `共 ${target.length} 个字母`;
+        document.getElementById('word-subhint').textContent = item.hint
+          ? (wordParts > 1 ? `小提示：${item.hint}（${countText}）` : `小提示：${item.hint}`)
+          : countText;
       }
 
       const fb = document.getElementById('feedback-box');
@@ -1268,10 +1374,24 @@
       const container = document.getElementById('letter-slots');
       container.innerHTML = '';
 
+      // 计算当前激活的格子下标（跳过空格）
+      let activeIdx = typed.length;
+      while (activeIdx < target.length && target[activeIdx] === ' ') {
+        activeIdx++;
+      }
+
       for (let i = 0; i < target.length; i++) {
+        if (target[i] === ' ') {
+          const gap = document.createElement('div');
+          gap.className = 'slot-space';
+          gap.setAttribute('aria-hidden', 'true');
+          container.appendChild(gap);
+          continue;
+        }
+
         const ch = typed[i] || '';
         const isLocked = session.lockedIndices.has(i);
-        const isActive = status === 'typing' && i === typed.length;
+        const isActive = status === 'typing' && i === activeIdx;
 
         const box = document.createElement('div');
         let classes = 'slot-box rounded-xl border-2 flex items-center justify-center font-bold uppercase select-none ';
@@ -1312,6 +1432,10 @@
       const clean = letter.toLowerCase();
       if (!/^[a-z]$/.test(clean)) return;
       const target = targetWord();
+      // 遇到多词短语（如 polar bear）时自动跳过空格
+      while (session.typed.length < target.length && target[session.typed.length] === ' ') {
+        session.typed += ' ';
+      }
       if (session.typed.length >= target.length) return;
       session.typed += clean;
       sfxKey();
@@ -1326,6 +1450,15 @@
       }
       const target = targetWord();
       if (session.typed.length === 0) return;
+      // 先退掉末尾自动补入的空格
+      while (session.typed.length > 0 && target[session.typed.length - 1] === ' ') {
+        if (session.lockedIndices.has(session.typed.length - 1)) break;
+        session.typed = session.typed.slice(0, -1);
+      }
+      if (session.typed.length === 0) {
+        renderSlots('typing');
+        return;
+      }
       const lastIdx = session.typed.length - 1;
       if (session.lockedIndices.has(lastIdx)) {
         // 锁定提示字母不删除
@@ -1333,6 +1466,10 @@
         return;
       }
       session.typed = session.typed.slice(0, -1);
+      // 删除后如果落在空格后，一并去掉该空格方便光标停在正确位置
+      while (session.typed.length > 0 && target[session.typed.length - 1] === ' ' && !session.lockedIndices.has(session.typed.length - 1)) {
+        session.typed = session.typed.slice(0, -1);
+      }
       sfxDelete();
       renderSlots('typing');
     }
@@ -1356,9 +1493,10 @@
     function giveHint() {
       if (session.checked || currentView !== 'game') return;
       const target = targetWord();
-      // 从左边找第一个还没填对的位置，自动填入并锁定
+      // 从左边找第一个还没填对的非空格字母，自动填入并锁定
       let revealIdx = -1;
       for (let i = 0; i < target.length; i++) {
+        if (target[i] === ' ') continue;
         if (session.typed[i] !== target[i]) {
           revealIdx = i;
           break;
@@ -1374,7 +1512,6 @@
       sfxKey();
       renderSlots('typing');
       if (revealIdx === target.length - 1) {
-        // 提示完最后一个字母后让孩子自己点检查，或者直接高亮
         document.getElementById('btn-hint').disabled = true;
       }
     }
@@ -1396,12 +1533,13 @@
       const guess = session.typed.toLowerCase();
 
       if (guess.length < target.length) {
+        const missingLetters = target.slice(guess.length).replace(/\s+/g, '').length;
         sfxWrong();
         const slots = document.getElementById('letter-slots');
         slots.classList.remove('anim-shake');
         void slots.offsetWidth;
         slots.classList.add('anim-shake');
-        showFeedback('error', `还差 ${target.length - guess.length} 个字母哦`, '把所有格子填满再检查');
+        showFeedback('error', `还差 ${missingLetters} 个字母哦`, '把所有格子填满再检查');
         return;
       }
 
@@ -1479,6 +1617,7 @@
         let wrongCount = 0;
         let firstWrongPos = -1;
         for (let i = 0; i < target.length; i++) {
+          if (target[i] === ' ') continue;
           if (guess[i] !== target[i]) {
             wrongCount++;
             if (firstWrongPos === -1) firstWrongPos = i;
@@ -1771,6 +1910,13 @@
     // 初始化
     buildKeyboard();
     renderHome();
+
+    // 注册 Service Worker，支持安装为独立 App 及离线游玩
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
